@@ -1,0 +1,279 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  overscroll-behavior: none
+}
+
+body {
+  background: #f0ece2;
+  color: #596e79;
+  padding: 150px 0px;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  justify-content: flex-end;
+  background: #596e79;
+  color: #f0ece2;
+}
+
+.headerLogo {
+  height: 75px;
+  width: fixed;
+  display: inline-block;
+  align-items: right;
+}
+
+.pageTitle {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  align-items: top;
+}
+
+.navBar {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  width: 100%;
+  background-color: #596e79;
+  z-index: 900;
+}
+
+.navBar ul {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: #f0ece2;
+  list-style: none;
+}
+
+.navBar ul :hover {
+  background: #d8d1c3;
+}
+
+.navBar li a {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  color: #596e79;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navBar li a:hover {
+  background: #d8d1c3;
+}
+
+li a {
+  color: #596e79;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+li a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.libraryNavBar {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.libraryNavButton{
+  margin: 10px;
+  height: 40px;
+  width: 125px;
+  font-size: 15px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+button {
+  border-radius: 6px;
+  background: #d8d1c3;
+}
+
+button:hover{
+  background: #596e79;
+}
+
+.bookToggleButtons {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.bookToggleButtons button, .detailsButton{
+  margin: 10px;
+  height: 40px;
+  width: 175px;
+  font-size: 15px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+#submitButton {
+  margin: 10px;
+  height: 40px;
+  width: 125px;
+  font-size: 15px;
+}
+
+.footer {
+  display: flex;
+  height: 50px;
+  background: #596e79;
+  place-items: center;
+  justify-content: center;
+  position: fixed;
+  width: 100%;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  color: #f0ece2;
+}
+
+.footerContent {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 80;
+}
+
+.homepageBanner {
+  display: flex;
+  align-items: center;
+  display: fixed;
+  height: 250px;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: auto;
+  justify-content: center;
+  background: #c7b198;
+}
+
+.homepageLogo {
+  height: 150px;
+  width: fixed;
+  display: inline-block;
+  align-items: center;
+}
+
+.aboutPage, .feedbackForm {
+  margin: 0px 50px;
+}
+
+.aboutPage h1, .feedbackTitle {
+  margin: 12px;
+  text-align: center;
+
+}
+
+#feedbackField textarea{
+  vertical-align: top;
+}
+
+.feedbackInput {
+  width: 400px;
+  height: 100px;
+}
+
+.bookCardContainer {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.libraryCardHeader {
+  padding-top: 10px;
+  text-align: center;
+}
+
+.BookCard {
+  display: flex;
+  flex-direction: column;
+  border: 1px black solid;
+  width: 300px;
+  border-radius: 12px;
+  margin: 20px;
+  padding: 10px 30px;
+}
+
+.BookCard:hover{
+  background: #d8d1c3;
+}
+
+.BookCard button{
+  align-self: center;
+}
+
+.BookCoverImage {
+  object-fit: contain;
+  height: 300px;
+  width: auto;
+  margin: 10px;
+  grid-row: span 2;
+  grid-column: 1;
+}
+
+/* Animation */
+
+button:hover{
+  animation: buttonBounce 0.5s ease-in-out;
+}
+
+@keyframes buttonBounce {
+  0% {transform: scale(1);}
+  50% {transform: scale(.95);}
+  100% {transform: scale(1);}
+}
+
+.BookCard:hover{
+  animation: bookCardBounce 0.5s ease-in-out;
+}
+
+@keyframes bookCardBounce {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.05);}
+  100% {transform: scale(1);}
+}
+
+/* Media Queries */
+
+@media screen and (max-width: 768px) {
+  .header{
+    justify-content: center;
+  }
+  .navBar ul{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+@media screen and (max-width: 600px) {
+  .BookCard, .libraryNavBar, .topOfPage, .homepageLogo, .libraryCardHeader{
+    zoom: 0.75;
+  }
+}
