@@ -3,7 +3,7 @@ package com.calebhickey.myshelf.models;
 import jakarta.persistence.*;
 
 @Entity
-public class Details {
+public class BookStatus {
 
 //    Setting up the primary key field
 
@@ -19,7 +19,7 @@ public class Details {
 
 //    setting up the constructor
 
-    public Details(int id, boolean owned, boolean read, boolean wishlist) {
+    public BookStatus(int id, boolean owned, boolean read, boolean wishlist) {
         this.id = id;
         this.owned = owned;
         this.read = read;
