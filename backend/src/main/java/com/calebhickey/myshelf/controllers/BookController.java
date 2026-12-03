@@ -49,4 +49,9 @@ public class BookController {
         Book savedBook = bookRepository.save(book);
         return new ResponseEntity<>(book, HttpStatus.CREATED);
     }
+//    DELETE Request
+    @DeleteMapping("/{id}")
+        public void deleteBook(@PathVariable Integer id) {
+        bookRepository.deleteById(id);
+}
 }
