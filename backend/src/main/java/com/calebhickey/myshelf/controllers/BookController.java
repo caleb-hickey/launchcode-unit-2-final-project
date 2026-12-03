@@ -6,12 +6,11 @@ import com.calebhickey.myshelf.repositories.BookRepository;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Optional;
 
 //setting up the controller
 
@@ -26,19 +25,13 @@ public class BookController {
 
 // GET request
 
-    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> getBookById(@PathVariable("id") int bookId) throws ResponseStatusException {
-        Book book = bookRepository.findById(bookId).orElse(null);
-        if (book == null) {
-            String path = "/api/books/" + bookId;
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Resource not found"); // 404
-        } else {
-            return new ResponseEntity<>(book, HttpStatus.OK); // 200
-        }
+    @GetMapping("/{id}")
+    public Optional<Book>getBookById(@PathVariable Integer id) {
+        return bookRepository.findById(id);
     }
 //   GET all request
     @GetMapping("")
-    ResponseEntity<?> getAllBooks() {
+    public ResponseEntity<List<Book>> getAllBooks() {
         List<Book> allBooks = bookRepository.findAll();
         return new ResponseEntity<>(allBooks, HttpStatus.OK);
     }
