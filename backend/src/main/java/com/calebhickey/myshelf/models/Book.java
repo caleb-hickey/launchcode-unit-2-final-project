@@ -9,7 +9,7 @@ public class Book {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
 //    setting up the fields
 
@@ -22,7 +22,7 @@ public class Book {
 //    setting up the constructor
 
     public Book() {}
-    public Book(int id, String title, String author, String genre, int pageLength, String coverUrl) {
+    public Book(Integer id, String title, String author, String genre, int pageLength, String coverUrl) {
         this.id = id;
         this.title = title;
         this.author = author;

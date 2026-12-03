@@ -3,6 +3,7 @@ package com.calebhickey.myshelf.controllers;
 import com.calebhickey.myshelf.models.Book;
 import com.calebhickey.myshelf.repositories.BookRepository;
 
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -35,12 +36,17 @@ public class BookController {
             return new ResponseEntity<>(book, HttpStatus.OK); // 200
         }
     }
-//   Get all request
+//   GET all request
     @GetMapping("")
     ResponseEntity<?> getAllBooks() {
         List<Book> allBooks = bookRepository.findAll();
         return new ResponseEntity<>(allBooks, HttpStatus.OK);
     }
 
-
+//    POST request
+    @PostMapping("")
+    public ResponseEntity<Book> addBook(@Valid @RequestBody Book book) {
+        Book savedBook = bookRepository.save(book);
+        return new ResponseEntity<>(book, HttpStatus.CREATED);
+    }
 }
