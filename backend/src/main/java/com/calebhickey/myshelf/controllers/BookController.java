@@ -31,8 +31,8 @@ public class BookController {
 
 // GET request
 
-    @GetMapping(value = "/api/books/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> getBookById(@PathVariable int bookId) throws ResponseStatusException {
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getBookById(@PathVariable("id") int bookId) throws ResponseStatusException {
         Book book = bookRepository.findById(bookId).orElse(null);
         if (book == null) {
             String path = "/api/books/" + bookId;
@@ -41,5 +41,6 @@ public class BookController {
             return new ResponseEntity<>(book, HttpStatus.OK); // 200
         }
     }
+
 
 }

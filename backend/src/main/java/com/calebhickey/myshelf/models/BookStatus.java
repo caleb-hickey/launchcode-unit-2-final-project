@@ -14,11 +14,14 @@ public class BookStatus {
 //    setting up the fields
 
     private boolean owned;
+    @Column(name = "is_read")
     private boolean read;
+//    had to add the @Column annotation because "read" is a reserved keyword in mySQL
     private boolean wishlist;
 
 //    setting up the constructor
 
+    public BookStatus() {}
     public BookStatus(int id, boolean owned, boolean read, boolean wishlist) {
         this.id = id;
         this.owned = owned;
@@ -29,7 +32,7 @@ public class BookStatus {
 
 //    setting up the child to parent relationship
 
-    @OneToOne(mappedBy = "details")
+    @OneToOne(mappedBy = "bookStatus")
     private Book book;
 
 //    setting up the getters and setters

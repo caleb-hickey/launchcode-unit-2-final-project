@@ -21,6 +21,7 @@ public class Book {
 
 //    setting up the constructor
 
+    public Book() {}
     public Book(int id, String title, String author, String genre, int pageLength, String coverUrl) {
         this.id = id;
         this.title = title;
