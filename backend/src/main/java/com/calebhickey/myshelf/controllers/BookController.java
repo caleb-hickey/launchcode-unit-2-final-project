@@ -53,5 +53,12 @@ public class BookController {
     @DeleteMapping("/{id}")
         public void deleteBook(@PathVariable Integer id) {
         bookRepository.deleteById(id);
+    }
+
+//    PUT Request
+    @PutMapping("/{id}")
+        public Book updateBook(@PathVariable Integer id, @RequestBody Book book) {
+        book.setId(id);
+        return bookRepository.save(book);
 }
 }
