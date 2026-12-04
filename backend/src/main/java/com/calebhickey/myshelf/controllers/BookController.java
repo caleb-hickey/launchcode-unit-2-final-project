@@ -1,7 +1,10 @@
 package com.calebhickey.myshelf.controllers;
 
 import com.calebhickey.myshelf.models.Book;
+import com.calebhickey.myshelf.models.BookStatus;
 import com.calebhickey.myshelf.repositories.BookRepository;
+import com.calebhickey.myshelf.repositories.BookStatusRepository;
+import com.calebhickey.myshelf.dto.BookStatusUpdateDTO;
 
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,10 +21,13 @@ import java.util.Optional;
 @RequestMapping("/api/books")
 public class BookController {
 
-// creating autowired instance of the BookRepository
+// creating autowired instance of the BookRepository and BookStatusRepository
 
     @Autowired
     BookRepository bookRepository;
+
+    @Autowired
+    BookStatusRepository bookStatusRepository;
 
 // GET request
 
@@ -53,5 +59,14 @@ public class BookController {
         public Book updateBook(@PathVariable Integer id, @RequestBody Book book) {
         book.setId(id);
         return bookRepository.save(book);
-}
+    }
+
+//    PUT Book Statuses Request
+    @PutMapping("/{id}/bookStatus")
+    public BookStatus updateBookStatus(@PathVariable Integer id, @RequestBody BookStatus bookStatus) {
+        bookStatus.setId(id);
+        return bookStatusRepository.save(bookStatus);
+    }
+
+
 }
