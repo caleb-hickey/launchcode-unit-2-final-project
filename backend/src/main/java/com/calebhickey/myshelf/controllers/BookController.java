@@ -6,6 +6,7 @@ import com.calebhickey.myshelf.repositories.BookRepository;
 import com.calebhickey.myshelf.repositories.BookStatusRepository;
 import com.calebhickey.myshelf.dto.BookStatusUpdateDTO;
 
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -63,9 +64,14 @@ public class BookController {
 
 //    PUT Book Statuses Request
     @PutMapping("/{id}/bookStatus")
-    public BookStatus updateBookStatus(@PathVariable Integer id, @RequestBody BookStatus bookStatus) {
-        bookStatus.setId(id);
-        return bookStatusRepository.save(bookStatus);
+    public BookStatus updateBookStatus(@PathVariable Integer id, @RequestBody BookStatusUpdateDTO dto) {
+        BookStatus existingBookStatus = bookStatusRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Status not found with id: " + id));
+        existingBookStatus.setOwned(dto.getOwned());
+        existingBookStatus.setRead(dto.getRead());
+        existingBookStatus.setWishlist(dto.getWishlist());
+        return bookStatusRepository.save(existingBookStatus);
+
     }
 
 
