@@ -9,7 +9,7 @@ public class BookStatus {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
 //    setting up the fields
 
@@ -22,7 +22,7 @@ public class BookStatus {
 //    setting up the constructor
 
     public BookStatus() {}
-    public BookStatus(int id, boolean owned, boolean read, boolean wishlist) {
+    public BookStatus(Integer id, boolean owned, boolean read, boolean wishlist) {
         this.id = id;
         this.owned = owned;
         this.read = read;
@@ -66,7 +66,7 @@ public class BookStatus {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 }
