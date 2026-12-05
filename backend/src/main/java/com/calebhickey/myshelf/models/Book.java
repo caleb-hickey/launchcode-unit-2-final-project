@@ -22,7 +22,6 @@ public class Book {
 //    setting up the parent to child relationship with details
 
     @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "book_status_id",referencedColumnName = "id")
     private BookStatus bookStatus;
 
 //    setting up the constructor
