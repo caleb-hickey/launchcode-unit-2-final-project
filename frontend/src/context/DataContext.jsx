@@ -1,0 +1,61 @@
+import { createContext, useEffect, useState } from 'react';
+
+export const DataContext = createContext();
+
+export const DataContextProvider = ({ children }) => {
+    const [isLoading, setIsLoading] = useState(true);
+
+    // error handling modal
+    const [showError, setShowError] = useState(false);
+    const [errorMessage, setErrorMessage] = useState("")
+
+    const [allBooks, setAllBooks] = useState(null);
+    const [currentBooks, setCurrentBooks] = useState(null);
+    const [allBookStatuses, setAllBookStatuses] = useState(null);
+    const [currentBookStatuses, setCurrentBookStatuses] = useState(null);
+
+    const fetchBooks = async () => {
+        const books = [];
+
+        try {
+            const response = await fetch('http://localhost:8080/api/books');
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(
+                    errorData.message || `ERROR - Status ${response.status}`,
+                );
+            } else {
+                    const data = await response.json();
+
+                    data.forEach(book => {
+                        let newBook = Book(
+                            book.id,
+                            book.title,
+                            book.author,
+                            book.genre,
+                            book.pageLength,
+                            book.coverUrl,
+                            book.bookStatus.read,
+                            book.bookStatus.owned,
+                            book.bookStatus.wishlist
+                        );
+                        books.push(newBook);
+                    });
+                }
+            } catch (error) {
+                setErrorMessage(error.message);
+                setShowError(true);
+        }
+    };
+
+    // const fetchBook;
+
+    // const createBook;
+
+    // const updateBook;
+
+    // const updateBookStatus;
+
+    // const deleteBook; 
+}
