@@ -14,11 +14,12 @@ export const DataContextProvider = ({ children }) => {
     const [allBookStatuses, setAllBookStatuses] = useState(null);
     const [currentBookStatuses, setCurrentBookStatuses] = useState(null);
 
+    // get all books
     const fetchBooks = async () => {
         const books = [];
 
         try {
-            const response = await fetch('http://localhost:8080/api/books');
+            const response = await fetch(`http://localhost:8080/api/books`);
 
             if (!response.ok) {
                 const errorData = await response.json();
@@ -49,7 +50,40 @@ export const DataContextProvider = ({ children }) => {
         }
     };
 
-    // const fetchBook;
+    // get one book
+    const fetchBook = async (id) => {
+        const book = [];
+
+        try {
+            const response = await fetch (`http://localhost:8080/api/books/${id}`);
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(
+                    errorData.message || `ERROR - Status ${response.status}`,
+                );
+                } else {
+                    const book = await response.json();
+
+                    data.forEach(book => {
+                        let newBook = Book(
+                            book.id,
+                            book.title,
+                            book.author,
+                            book.genre,
+                            book.pageLength,
+                            book.coverUrl,
+                            book.bookStatus.read,
+                            book.bookStatus.owned,
+                            book.bookStatus.wishlist
+                        );
+                    });
+                }
+            } catch (error) {
+                setErrorMessage(error.message);
+                setShowError(true);
+        }
+    };
 
     // const createBook;
 
