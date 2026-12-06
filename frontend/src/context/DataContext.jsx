@@ -85,7 +85,43 @@ export const DataContextProvider = ({ children }) => {
         }
     };
 
-    // const createBook;
+    // create a book (POST request)
+    const createBook = async (newBookData) => {
+        const newBook = [];
+
+        try {
+            const response = await fetch(`http://localhost:8080/api/books`, {
+                method: 'POST',
+                headers: {
+                'Content-Type': 'application/json',
+                    },
+                body: JSON.stringify(newBookData),
+        });
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(
+                    errorData.message || `ERROR - Status ${response.status}`,
+                );
+            } else {
+                    const book = await response.json();
+
+                        let newBook = Book(
+                            book.id,
+                            book.title,
+                            book.author,
+                            book.genre,
+                            book.pageLength,
+                            book.coverUrl,
+                            book.bookStatus.read,
+                            book.bookStatus.owned,
+                            book.bookStatus.wishlist
+                        );
+                }
+            } catch (error) {
+                setErrorMessage(error.message);
+                setShowError(true);
+        }
+    };
 
     // const updateBook;
 
