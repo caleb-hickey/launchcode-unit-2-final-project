@@ -140,12 +140,30 @@ export const DataContextProvider = ({ children }) => {
                     },
                 body: JSON.stringify(updatedBookStatus),
         });
-                   } catch (error) {
-                setErrorMessage(error.message);
-                setShowError(true);
+        } catch (error) {
+            setErrorMessage(error.message);
+            setShowError(true);
         }
     };
 
 
-    // const deleteBook; 
+    // delete a book (DELETE reqeust) 
+    const deleteBook = async (id) => {
+        try {
+            const response = await fetch(`http://localhost:8080/api/books/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            if (response.ok) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (error) {
+            setErrorMessage(error.message);
+            setShowError(true);
+        }
+    }; 
 }
