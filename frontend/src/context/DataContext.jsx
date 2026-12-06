@@ -14,7 +14,7 @@ export const DataContextProvider = ({ children }) => {
     const [allBookStatuses, setAllBookStatuses] = useState(null);
     const [currentBookStatuses, setCurrentBookStatuses] = useState(null);
 
-    // get all books
+    // get all books (GET request)
     const fetchBooks = async () => {
         const books = [];
 
@@ -50,7 +50,7 @@ export const DataContextProvider = ({ children }) => {
         }
     };
 
-    // get one book
+    // get one book (GET request by id)
     const fetchBook = async (id) => {
         const book = [];
 
@@ -123,9 +123,29 @@ export const DataContextProvider = ({ children }) => {
         }
     };
 
-    // const updateBook;
+    // update a updateBookStatus (PUT request)
+    const updateBookStatus = async (book, fieldToToggle) => {
+        const updatedBookStatus = {
+            read: book.bookStatus.read,
+            owned: book.bookStatus.owned,
+            wishlist: book.bookStatus.wishlist
+        };
+        updatedBookStatus[fieldToToggle] = !updatedBookStatus[fieldToToggle];
 
-    // const updateBookStatus;
+        try {
+            const response = await fetch(`http://localhost:8080/api/books/${book.id}/bookStatus`, {
+                method: 'PUT',
+                headers: {
+                'Content-Type': 'application/json',
+                    },
+                body: JSON.stringify(updatedBookStatus),
+        });
+                   } catch (error) {
+                setErrorMessage(error.message);
+                setShowError(true);
+        }
+    };
+
 
     // const deleteBook; 
 }
