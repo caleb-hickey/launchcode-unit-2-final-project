@@ -166,4 +166,27 @@ export const DataContextProvider = ({ children }) => {
             setShowError(true);
         }
     }; 
+
+    // TODO: Add useEffect based on lines 128-142 of Carrie's project
+	useEffect(() => {
+        fetchBooks();
+        fetchBook();
+        createBook();
+        updateBookStatus();
+        deleteBook();
+        
+	}, []);
+
+	useEffect(() => {
+		if (
+			allBooks !== null &&
+			allBookStatuses !== null
+		) {
+			setIsLoading(false);
+		}
+	}, [allBooks, allBookStatuses]);
+
+    // TODO: add return statement based on lines 145-159 of Carrie's project
+    
+
 }
