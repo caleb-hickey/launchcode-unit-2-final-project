@@ -47,7 +47,7 @@ export const DataContextProvider = ({ children }) => {
             } catch (error) {
                 setErrorMessage(error.message);
                 setShowError(true);
-        }
+
     };
 
     // get one book (GET request by id)
@@ -167,7 +167,6 @@ export const DataContextProvider = ({ children }) => {
         }
     }; 
 
-    // TODO: Add useEffect based on lines 128-142 of Carrie's project
 	useEffect(() => {
         fetchBooks();
         fetchBook();
@@ -186,7 +185,22 @@ export const DataContextProvider = ({ children }) => {
 		}
 	}, [allBooks, allBookStatuses]);
 
-    // TODO: add return statement based on lines 145-159 of Carrie's project
-    
+    return (
+        <DataContext.Provider
+            value={{
+                isLoading,
+                allBooks,
+                allBookStatuses,
+                currentBooks,
+                currentBookStatuses,
+                setCurrentBooks,
+                fetchBooks,
+                fetchBook,
+                createBook,
+                updateBookStatus,
+                deleteBook
+            }}>{children}
+        </DataContext.Provider>
+    );
 
 }
