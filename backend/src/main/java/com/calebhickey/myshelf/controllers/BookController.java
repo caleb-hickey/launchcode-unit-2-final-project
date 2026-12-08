@@ -47,7 +47,7 @@ public class BookController {
     @PostMapping("")
     public ResponseEntity<Book> addBook(@Valid @RequestBody Book book) {
         Book savedBook = bookRepository.save(book);
-        return new ResponseEntity<>(book, HttpStatus.CREATED);
+        return new ResponseEntity<>(savedBook, HttpStatus.CREATED);
     }
 //    DELETE Request
     @DeleteMapping("/{id}")
@@ -65,8 +65,8 @@ public class BookController {
 //    PUT Book Statuses Request
     @PutMapping("/{id}/bookStatus")
     public BookStatus updateBookStatus(@PathVariable Integer id, @RequestBody BookStatusUpdateDTO dto) {
-        BookStatus existingBookStatus = bookStatusRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Status not found with id: " + id));
+        BookStatus existingBookStatus = bookRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Status not found with id: " + id)).getBookStatus();
         existingBookStatus.setOwned(dto.getOwned());
         existingBookStatus.setRead(dto.getRead());
         existingBookStatus.setWishlist(dto.getWishlist());

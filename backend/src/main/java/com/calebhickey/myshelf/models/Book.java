@@ -19,23 +19,25 @@ public class Book {
     private int pageLength;
     private String coverUrl;
 
+//    setting up the parent to child relationship with details
+
+    @OneToOne(cascade = CascadeType.ALL)
+    private BookStatus bookStatus;
+
 //    setting up the constructor
 
     public Book() {}
-    public Book(Integer id, String title, String author, String genre, int pageLength, String coverUrl) {
+    public Book(Integer id, String title, String author, String genre, int pageLength, String coverUrl,BookStatus bookStatus) {
         this.id = id;
         this.title = title;
         this.author = author;
         this.genre = genre;
         this.pageLength = pageLength;
         this.coverUrl = coverUrl;
+        this.bookStatus = bookStatus;
     }
 
-//    setting up the parent to child relationship with details
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "book_status_id",referencedColumnName = "id")
-    private BookStatus bookStatus;
 
 //    setting up the getters and setters
 
@@ -44,7 +46,7 @@ public class Book {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -86,5 +88,13 @@ public class Book {
 
     public void setCoverUrl(String coverUrl) {
         this.coverUrl = coverUrl;
+    }
+
+    public BookStatus getBookStatus() {
+        return bookStatus;
+    }
+
+    public void setBookStatus(BookStatus bookStatus) {
+        this.bookStatus = bookStatus;
     }
 }

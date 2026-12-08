@@ -32,7 +32,8 @@ public class BookStatus {
 
 //    setting up the child to parent relationship
 
-    @OneToOne(mappedBy = "bookStatus")
+    @OneToOne
+    @JoinColumn(name = "book_id", unique = true)
     private Book book;
 
 //    setting up the getters and setters
@@ -62,7 +63,7 @@ public class BookStatus {
         this.owned = owned;
     }
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 

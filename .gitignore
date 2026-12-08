@@ -1,1 +1,12 @@
-**/.DS_Store
+# Spring Boot
+/target
+*.log
+
+# IDE
+.idea
+
+# Frontend
+/client/node_modules
+/client/dist
+/client/build
+/client/.env
