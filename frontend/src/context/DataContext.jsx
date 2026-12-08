@@ -11,12 +11,11 @@ export const DataContextProvider = ({ children }) => {
 
     const [allBooks, setAllBooks] = useState(null);
     const [currentBooks, setCurrentBooks] = useState(null);
-    const [allBookStatuses, setAllBookStatuses] = useState(null);
-    const [currentBookStatuses, setCurrentBookStatuses] = useState(null);
+    const [currentBook, setCurrentBook] = useState(null);
 
     // get all books (GET request)
     const fetchBooks = async () => {
-        const books = [];
+        let books = null;
 
         try {
             const response = await fetch(`http://localhost:8080/api/books`);
@@ -28,9 +27,7 @@ export const DataContextProvider = ({ children }) => {
                 );
             } else {
                     const data = await response.json();
-
-                    data.forEach(book => {
-                        let newBook = Book(
+                        books = data.map(book => Book (
                             book.id,
                             book.title,
                             book.author,
@@ -40,19 +37,21 @@ export const DataContextProvider = ({ children }) => {
                             book.bookStatus.read,
                             book.bookStatus.owned,
                             book.bookStatus.wishlist
-                        );
-                        books.push(newBook);
-                    });
-                }
+                        ));
+                    };
             } catch (error) {
                 setErrorMessage(error.message);
                 setShowError(true);
-
+        } finally {
+			setAllBooks(books);
+			setCurrentBooks(books);
+            setIsLoading(false);
+		}
     };
 
     // get one book (GET request by id)
     const fetchBook = async (id) => {
-        const book = [];
+        let book = null;
 
         try {
             const response = await fetch (`http://localhost:8080/api/books/${id}`);
@@ -63,31 +62,34 @@ export const DataContextProvider = ({ children }) => {
                     errorData.message || `ERROR - Status ${response.status}`,
                 );
                 } else {
-                    const book = await response.json();
+                    const bookData = await response.json();
 
-                    data.forEach(book => {
-                        let newBook = Book(
-                            book.id,
-                            book.title,
-                            book.author,
-                            book.genre,
-                            book.pageLength,
-                            book.coverUrl,
-                            book.bookStatus.read,
-                            book.bookStatus.owned,
-                            book.bookStatus.wishlist
+                    book = Book(
+                            bookData.id,
+                            bookData.title,
+                            bookData.author,
+                            bookData.genre,
+                            bookData.pageLength,
+                            bookData.coverUrl,
+                            bookData.bookStatus.read,
+                            bookData.bookStatus.owned,
+                            bookData.bookStatus.wishlist
                         );
-                    });
                 }
+                
             } catch (error) {
                 setErrorMessage(error.message);
                 setShowError(true);
+        }
+        finally {
+            setCurrentBook(book);
+            setIsLoading(false);
         }
     };
 
     // create a book (POST request)
     const createBook = async (newBookData) => {
-        const newBook = [];
+        let newBook = null;
 
         try {
             const response = await fetch(`http://localhost:8080/api/books`, {
@@ -105,7 +107,7 @@ export const DataContextProvider = ({ children }) => {
             } else {
                     const book = await response.json();
 
-                        let newBook = Book(
+                        newBook = Book(
                             book.id,
                             book.title,
                             book.author,
@@ -121,16 +123,24 @@ export const DataContextProvider = ({ children }) => {
                 setErrorMessage(error.message);
                 setShowError(true);
         }
+        finally {
+            if (newBook) {
+                setAllBooks(prev => [...prev, newBook]);
+            }
+            setIsLoading(false)
+        }
     };
 
     // update a updateBookStatus (PUT request)
     const updateBookStatus = async (book, fieldToToggle) => {
-        const updatedBookStatus = {
+        let updatedBookStatus = {
             read: book.bookStatus.read,
             owned: book.bookStatus.owned,
             wishlist: book.bookStatus.wishlist
         };
         updatedBookStatus[fieldToToggle] = !updatedBookStatus[fieldToToggle];
+
+        let success = false;
 
         try {
             const response = await fetch(`http://localhost:8080/api/books/${book.id}/bookStatus`, {
@@ -140,15 +150,34 @@ export const DataContextProvider = ({ children }) => {
                     },
                 body: JSON.stringify(updatedBookStatus),
         });
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(
+                errorData.message || `ERROR - Status ${response.status}`,
+                );
+            }
+            success = true;
         } catch (error) {
             setErrorMessage(error.message);
             setShowError(true);
+        }
+        finally {
+            if (success) {
+                setAllBooks(prev => 
+                    prev.map(currentBook =>
+                        currentBook.id === book.id 
+                            ? {...currentBook, bookStatus: { ...currentBook.bookStatus, ...updatedBookStatus}}
+                            : currentBook
+                ))
+            }
+            setIsLoading(false);
         }
     };
 
 
     // delete a book (DELETE reqeust) 
     const deleteBook = async (id) => {
+        let success = false;
         try {
             const response = await fetch(`http://localhost:8080/api/books/${id}`, {
                 method: 'DELETE',
@@ -157,42 +186,45 @@ export const DataContextProvider = ({ children }) => {
                 },
             });
             if (response.ok) {
-                return true;
+                success = true;
             } else {
-                return false;
+                const errorData = await response.json();
+                throw new Error(errorData.message || `ERROR - Status ${response.status}`)
             }
+            success = true;
         } catch (error) {
             setErrorMessage(error.message);
             setShowError(true);
+        }
+        finally {
+            if (success) {
+                setAllBooks(prev => prev.filter(item => item.id !== id));
+            }
+            setIsLoading(false);
         }
     }; 
 
 	useEffect(() => {
         fetchBooks();
-        fetchBook();
-        createBook();
-        updateBookStatus();
-        deleteBook();
-        
 	}, []);
 
 	useEffect(() => {
 		if (
-			allBooks !== null &&
-			allBookStatuses !== null
+			allBooks !== null
 		) {
 			setIsLoading(false);
 		}
-	}, [allBooks, allBookStatuses]);
+	}, [allBooks]);
 
     return (
         <DataContext.Provider
             value={{
                 isLoading,
+                showError,
+                setShowError,
+                errorMessage,
                 allBooks,
-                allBookStatuses,
                 currentBooks,
-                currentBookStatuses,
                 setCurrentBooks,
                 fetchBooks,
                 fetchBook,
