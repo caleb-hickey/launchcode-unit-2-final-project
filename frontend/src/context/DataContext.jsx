@@ -1,4 +1,5 @@
 import { createContext, useEffect, useState } from 'react';
+import Book from '../models/Book';
 
 export const DataContext = createContext();
 
@@ -38,7 +39,8 @@ export const DataContextProvider = ({ children }) => {
                             book.bookStatus.owned,
                             book.bookStatus.wishlist
                         ));
-                    };
+                    }
+                    
             } catch (error) {
                 setErrorMessage(error.message);
                 setShowError(true);
