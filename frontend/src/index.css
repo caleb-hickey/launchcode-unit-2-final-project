@@ -7,8 +7,8 @@
 }
 
 body {
-  background: #f0ece2;
-  color: #596e79;
+  background: #F5F5F5;
+  color: #005BB3;
   padding: 150px 0px;
 }
 
@@ -22,7 +22,7 @@ body {
   align-items: center;
   padding: 0 20px;
   justify-content: flex-end;
-  background: #596e79;
+  background: #005BB3;
   color: #f0ece2;
 }
 
@@ -43,7 +43,7 @@ body {
   top: 80px;
   left: 0;
   width: 100%;
-  background-color: #596e79;
+  background-color: #005BB3;
   z-index: 900;
 }
 
@@ -55,29 +55,29 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
-  background: #f0ece2;
+  background: #F5F5F5;
   list-style: none;
 }
 
 .navBar ul :hover {
-  background: #d8d1c3;
+  background: #B2DAE4;
 }
 
 .navBar li a {
   display: flex;
   align-items: center;
   padding: 10px 20px;
-  color: #596e79;
+  color: #005BB3;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .navBar li a:hover {
-  background: #d8d1c3;
+  background: #B2DAE4;
 }
 
 li a {
-  color: #596e79;
+  color: #005BB3;
   text-decoration: none;
   font-size: 16px;
 }
@@ -105,11 +105,11 @@ li a:visited {
 
 button {
   border-radius: 6px;
-  background: #d8d1c3;
+  background: #D4DDE2;
 }
 
 button:hover{
-  background: #596e79;
+  background: #B2DAE4;
 }
 
 .bookToggleButtons {
@@ -139,7 +139,7 @@ button:hover{
 .footer {
   display: flex;
   height: 50px;
-  background: #596e79;
+  background: #005BB3;
   place-items: center;
   justify-content: center;
   position: fixed;
@@ -167,7 +167,8 @@ button:hover{
   align-items: center;
   width: auto;
   justify-content: center;
-  background: #c7b198;
+  background: #D4DDE2;
+  color: #005BB3;
 }
 
 .homepageLogo {
@@ -222,7 +223,7 @@ button:hover{
 }
 
 .BookCard:hover{
-  background: #d8d1c3;
+  background: #D4DDe2;
 }
 
 .BookCard button{
