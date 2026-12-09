@@ -1,4 +1,5 @@
 import { createContext, useEffect, useState } from 'react';
+import Book from '../classes/book.js';
 
 export const DataContext = createContext();
 
@@ -27,7 +28,7 @@ export const DataContextProvider = ({ children }) => {
                 );
             } else {
                     const data = await response.json();
-                        books = data.map(book => Book (
+                        books = data.map(book => new Book (
                             book.id,
                             book.title,
                             book.author,
@@ -38,7 +39,8 @@ export const DataContextProvider = ({ children }) => {
                             book.bookStatus.owned,
                             book.bookStatus.wishlist
                         ));
-                    };
+                    }
+                    
             } catch (error) {
                 setErrorMessage(error.message);
                 setShowError(true);
@@ -139,6 +141,14 @@ export const DataContextProvider = ({ children }) => {
             wishlist: book.bookStatus.wishlist
         };
         updatedBookStatus[fieldToToggle] = !updatedBookStatus[fieldToToggle];
+
+        if (fieldToToggle === "owned" && updatedBookStatus.wishlist === true) {
+            updatedBookStatus.wishlist = false;
+        }
+
+        if (fieldToToggle === "wishlist" && updatedBookStatus.owned === true) {
+            updatedBookStatus.owned = false;
+        }
 
         let success = false;
 
