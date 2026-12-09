@@ -2,7 +2,7 @@ import BookCard from '../../assets/BookCard.jsx'
 
 
 function ToBeRead ({ books, toggleOwned, toggleRead, toggleWishList }) {
-    const booksReadFalse = books.filter((book) => book.read === false && book.owned === true)
+    const booksReadFalse = books.filter((book) => book.bookStatus.read === false && book.owned === true)
     return (
         <div>
             <h1 className="libraryCardHeader">Books I'm Going to Read</h1>

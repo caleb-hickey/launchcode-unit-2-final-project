@@ -2,7 +2,7 @@ import BookCard from '../../assets/BookCard.jsx'
 
 
 function WishList ({ books, toggleOwned, toggleRead, toggleWishList }) {
-    const booksOnWishList = books.filter((book) => book.wishlist === true)
+    const booksOnWishList = books.filter((book) => book.bookStatus.wishlist === true)
     return (
         <div>
             <h1 className="libraryCardHeader">My Wishlist</h1>

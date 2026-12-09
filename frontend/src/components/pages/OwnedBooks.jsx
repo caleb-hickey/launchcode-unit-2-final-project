@@ -1,7 +1,7 @@
 import BookCard from '../../assets/BookCard.jsx'
 
 function OwnedBooks ({ books, toggleOwned, toggleRead, toggleWishList }) {
-    const booksOwned = books.filter((book) => book.owned === true)
+    const booksOwned = books.filter((book) => book.bookStatus.owned === true)
     return (
         <div>
             <h1 className="libraryCardHeader">Books I Own</h1>
