@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from 'react';
-import Book from '../models/Book';
+import Book from '../classes/book.js';
 
 export const DataContext = createContext();
 
@@ -28,7 +28,7 @@ export const DataContextProvider = ({ children }) => {
                 );
             } else {
                     const data = await response.json();
-                        books = data.map(book => Book (
+                        books = data.map(book => new Book (
                             book.id,
                             book.title,
                             book.author,
