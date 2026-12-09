@@ -16,9 +16,9 @@ function ToBeRead ({ books, toggleOwned, toggleRead, toggleWishList }) {
                     genre={book.genre}
                     pageLength={book.pageLength}
                     id={book.id}
-                    read={book.read}
-                    owned={book.owned}
-                    wishlist={book.wishlist}
+                    read={book.bookStatus.read}
+                    owned={book.bookStatus.owned}
+                    wishlist={book.bookStatus.wishlist}
                     toggleOwned={toggleOwned}
                     toggleRead={toggleRead}
                     toggleWishList={toggleWishList}

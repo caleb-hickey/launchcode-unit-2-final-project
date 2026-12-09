@@ -142,6 +142,14 @@ export const DataContextProvider = ({ children }) => {
         };
         updatedBookStatus[fieldToToggle] = !updatedBookStatus[fieldToToggle];
 
+        if (fieldToToggle === "owned" && updatedBookStatus.wishlist === true) {
+            updatedBookStatus.wishlist = false;
+        }
+
+        if (fieldToToggle === "wishlist" && updatedBookStatus.owned === true) {
+            updatedBookStatus.owned = false;
+        }
+
         let success = false;
 
         try {
