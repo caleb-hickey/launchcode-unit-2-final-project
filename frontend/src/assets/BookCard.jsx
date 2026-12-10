@@ -32,6 +32,7 @@ function BookCard ({ title, author, coverUrl, genre, pageLength, owned, read, wi
                     </div>
                 )}
             <button className="detailsButton" onClick={() => setOpenDetails(!openDetails)}>{openDetails ? 'Hide Details' : 'Show Details'}</button>
+            <button className="deleteButton" onClick={() => setOpenDetails(!openDetails)}>Delete Book</button>
         </div>
     );
 }
