@@ -15,7 +15,7 @@ import Footer from './components/layout/Footer.jsx'
 // These three functions within App are the logic to toggle the bool values of their respective statuses, removing or adding them from the page. I also added logic to the owned and wishlist buttons so that if you click that you own a book, it will both move the book to your owned collection and remove it from your wishlist, and vice verses for adding a book to your wish list
 
 function App() {
-  const { allBooks, isLoading, updateBookStatus } = useContext(DataContext);
+  const { allBooks, isLoading, updateBookStatus, deleteBook } = useContext(DataContext);
   function toggleOwned(id) {
     const book = allBooks.find(b => b.id === id);
     if (book) {
@@ -32,6 +32,12 @@ function App() {
     const book = allBooks.find(b => b.id === id);
     if (book) {
       updateBookStatus(book, "wishlist");
+    }
+  }
+  function deleteThisBook(id) {
+    const book = allBooks.find(b => b.id === id);
+    if (book) {
+      deleteBook(book.id)
     }
   }
 if (isLoading || !allBooks) {
@@ -59,6 +65,7 @@ return (
               toggleOwned={toggleOwned}
               toggleRead={toggleRead}
               toggleWishList={toggleWishList}
+              deleteThisBook={deleteThisBook}
             />} />
             <Route path="/feedback" element={<FeedbackForm />} />
           </Routes>
