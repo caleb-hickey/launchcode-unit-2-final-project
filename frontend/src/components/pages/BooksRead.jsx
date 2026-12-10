@@ -1,7 +1,7 @@
 import BookCard from '../../assets/BookCard.jsx'
 
 
-function BooksRead ({ books, toggleOwned, toggleRead, toggleWishList }) {
+function BooksRead ({ books, toggleOwned, toggleRead, toggleWishList, deleteThisBook }) {
     const booksReadTrue = books.filter((book) => book.bookStatus.read === true)
     return (
         <div>
@@ -22,6 +22,7 @@ function BooksRead ({ books, toggleOwned, toggleRead, toggleWishList }) {
                     toggleOwned={toggleOwned}
                     toggleRead={toggleRead}
                     toggleWishList={toggleWishList}
+                    deleteThisBook={deleteThisBook}
                 />
             ))}
             </section>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 // This card is the mvp of this project. It contains all the information for each book, only displays on the pages where it should be rendered based on bool values, and has buttons to change those statuses
 
-function BookCard ({ title, author, coverUrl, genre, pageLength, owned, read, wishlist, id, toggleOwned, toggleRead, toggleWishList }) {
+function BookCard ({ title, author, coverUrl, genre, pageLength, owned, read, wishlist, id, toggleOwned, toggleRead, toggleWishList, deleteThisBook }) {
     const [openDetails, setOpenDetails] = useState(false);
     
     return (
@@ -32,6 +32,7 @@ function BookCard ({ title, author, coverUrl, genre, pageLength, owned, read, wi
                     </div>
                 )}
             <button className="detailsButton" onClick={() => setOpenDetails(!openDetails)}>{openDetails ? 'Hide Details' : 'Show Details'}</button>
+            <button className="deleteButton" onClick={() => deleteThisBook(id)}>Delete Book</button>
         </div>
     );
 }

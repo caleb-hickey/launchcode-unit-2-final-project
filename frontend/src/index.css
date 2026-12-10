@@ -120,7 +120,7 @@ button:hover{
 }
 
 
-.bookToggleButtons button, .detailsButton{
+.bookToggleButtons button, .detailsButton, .deleteButton{
   margin: 10px;
   height: 40px;
   width: 175px;

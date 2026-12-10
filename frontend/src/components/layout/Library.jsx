@@ -5,7 +5,7 @@ import ToBeRead from '../pages/ToBeRead.jsx'
 import BrowseBooks from '../pages/BrowseBooks.jsx'
 import WishList from '../pages/WishList.jsx'
 
-function Library({ books, toggleOwned, toggleRead, toggleWishList }) {
+function Library({ books, toggleOwned, toggleRead, toggleWishList, deleteThisBook }) {
     const [currentPage, setCurrentPage] = useState("BrowseBooks");
     return (
         <div>
@@ -20,27 +20,32 @@ function Library({ books, toggleOwned, toggleRead, toggleWishList }) {
                 books={books} 
                 toggleOwned={toggleOwned}
                 toggleRead={toggleRead}
-                toggleWishList={toggleWishList}/>}
+                toggleWishList={toggleWishList}
+                deleteThisBook={deleteThisBook}/>}
             {currentPage === 'OwnedBooks' && <OwnedBooks  
                 books={books} 
                 toggleOwned={toggleOwned}
                 toggleRead={toggleRead}
-                toggleWishList={toggleWishList}/>}
+                toggleWishList={toggleWishList}
+                deleteThisBook={deleteThisBook}/>}
             {currentPage === 'BooksRead' && <BooksRead  
                 books={books} 
                 toggleOwned={toggleOwned}
                 toggleRead={toggleRead}
-                toggleWishList={toggleWishList}/>}
+                toggleWishList={toggleWishList}
+                deleteThisBook={deleteThisBook}/>}
             {currentPage === 'ToBeRead' && <ToBeRead  
                 books={books} 
                 toggleOwned={toggleOwned}
                 toggleRead={toggleRead}
-                toggleWishList={toggleWishList}/>}
+                toggleWishList={toggleWishList}
+                deleteThisBook={deleteThisBook}/>}
             {currentPage === 'WishList' && <WishList  
                 books={books} 
                 toggleOwned={toggleOwned}
                 toggleRead={toggleRead}
-                toggleWishList={toggleWishList}/>}
+                toggleWishList={toggleWishList}
+                deleteThisBook={deleteThisBook}/>}
         </div>
     )
 }

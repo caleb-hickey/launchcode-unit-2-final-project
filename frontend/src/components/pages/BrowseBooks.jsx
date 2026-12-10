@@ -1,6 +1,6 @@
 import BookCard from '../../assets/BookCard.jsx'
 
-function BrowseBooks ({ books, toggleOwned, toggleRead, toggleWishList }) {
+function BrowseBooks ({ books, toggleOwned, toggleRead, toggleWishList, deleteThisBook }) {
     return (
         <div>
             <h1 className="libraryCardHeader">Browse All Books</h1>
@@ -20,6 +20,7 @@ function BrowseBooks ({ books, toggleOwned, toggleRead, toggleWishList }) {
                     toggleOwned={toggleOwned}
                     toggleRead={toggleRead}
                     toggleWishList={toggleWishList}
+                    deleteThisBook={deleteThisBook}
                 />
             ))}
              </section>
