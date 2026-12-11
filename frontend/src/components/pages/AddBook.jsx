@@ -68,7 +68,7 @@ function AddBook() {
           read: formData.read,
           wishlist: formData.wishlist,
         }
-      }
+      };
 
     await createBook(bookPayload);
 
@@ -91,12 +91,16 @@ function AddBook() {
   finally {
     setIsSubmitting(false);
   }
-
+  }
   return (
-    <div className = "addBook">
 
-    </div>
+    <form onSubmit={handleSubmit}>
+      <div className = "addBook">
+        <h1 className="addBookHeader">Add a Book to your Library</h1>
+        <p className="addBookInstructions">You can add any book you would like to your personal library. To do so, fill out the form below and click submit! All text fields are required, but the status buttons for "Read", "Owned", and "Wishlist" are not. If you have a not read a book, leave it unchecked!</p>
+      </div>
+    </form>
+
   );
 }
-
-export default AddBook;
+export default AddBook
