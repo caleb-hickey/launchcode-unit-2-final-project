@@ -94,12 +94,96 @@ function AddBook() {
   }
   return (
 
-    <form onSubmit={handleSubmit}>
-      <div className = "addBook">
-        <h1 className="addBookHeader">Add a Book to your Library</h1>
-        <p className="addBookInstructions">You can add any book you would like to your personal library. To do so, fill out the form below and click submit! All text fields are required, but the status buttons for "Read", "Owned", and "Wishlist" are not. If you have a not read a book, leave it unchecked!</p>
-      </div>
-    </form>
+    <div className = "addBook">
+      <h1 className="addBookHeader">Add a Book to your Library</h1>
+      <p className="addBookInstructions">You can add any book you would like to your personal library. To do so, fill out the form below and click submit! All text fields are required, but the status buttons for "Read", "Owned", and "Wishlist" are not. If you have a not read a book, leave it unchecked!</p>
+    
+      <form className = "addBookForm" onSubmit={handleSubmit}>
+        <div>
+          <label htmlFor="title">Title: </label>
+          <input
+            id="title"
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            style={{borderColor: errorMessages.title ? 'red' : undefined}}
+          />
+        </div>
+        <div>
+          <label htmlFor="author">Author: </label>
+          <input
+            id="author"
+            name="author"
+            value={formData.author}
+            onChange={handleChange}
+            style={{borderColor: errorMessages.author ? 'red' : undefined}}
+          />
+        </div>
+        <div>
+          <label htmlFor="genre">Genre: </label>
+          <input
+            id="genre"
+            name="genre"
+            value={formData.genre}
+            onChange={handleChange}
+            style={{borderColor: errorMessages.genre ? 'red' : undefined}}
+          />
+        </div>
+        <div>
+          <label htmlFor="pageLength">Page Length: </label>
+          <input
+            id="pageLength"
+            name="pageLength"
+            value={formData.pageLength}
+            onChange={handleChange}
+            style={{borderColor: errorMessages.pageLength ? 'red' : undefined}}
+          />
+        </div>      
+        <div>
+          <label htmlFor="coverUrl">URL for Book Cover Image: </label>
+          <input
+            id="coverUrl"
+            name="coverUrl"
+            value={formData.coverUrl}
+            onChange={handleChange}
+            style={{borderColor: errorMessages.coverUrl ? 'red' : undefined}}
+          />
+        <div>
+          <label> 
+            <input
+            type="radio"
+            name="read"
+            value="read"
+            checked={formData.read === 'read'}
+            onChange={handleChange}
+            /> Read
+          </label>
+        </div> 
+        <div>
+          <label> 
+            <input
+            type="radio"
+            name="owned"
+            value="owned"
+            checked={formData.owned === 'owned'}
+            onChange={handleChange}
+            /> Owned
+          </label>
+        </div> 
+        <div>
+          <label> 
+            <input
+            type="radio"
+            name="read"
+            value="read"
+            checked={formData.read === 'read'}
+            onChange={handleChange}
+            /> Put it on my Wishlist
+          </label>
+        </div> 
+        </div>   
+      </form>
+    </div>
 
   );
 }
