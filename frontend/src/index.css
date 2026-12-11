@@ -178,23 +178,15 @@ button:hover{
   align-items: center;
 }
 
-.aboutPage, .feedbackForm {
+.aboutPage, .addBookInstructions {
+  padding-top: 10px;
   margin: 0px 50px;
 }
 
-.aboutPage h1, .feedbackTitle {
+.aboutPage h1, .addBookHeader {
   margin: 12px;
   text-align: center;
 
-}
-
-#feedbackField textarea{
-  vertical-align: top;
-}
-
-.feedbackInput {
-  width: 400px;
-  height: 100px;
 }
 
 .bookCardContainer {

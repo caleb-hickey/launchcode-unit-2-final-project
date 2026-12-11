@@ -1,0 +1,207 @@
+import { useState, useContext } from "react";
+import { DataContext } from '../../context/DataContext.jsx'
+
+function AddBook() {
+  const { createBook } = useContext(DataContext);
+
+  const [formData, setFormData] = useState({
+
+    title: '',
+    author: '',
+    genre: '',
+    pageLength: '',
+    coverUrl: '',
+    bookStatus: {
+      owned: false,
+      read: false,
+      wishlist: false,
+      },
+    
+  })
+
+  const errorMessages = {
+    titleRequired: 'A title is required.',
+    authorRequired: `An author's name is required.`,
+    genreRequired: 'A genre is required.',
+    pageLengthRequired: 'A number for page length is required.',
+    coverUrlRequired: 'A URL for the cover is required.',
+  }
+
+  const[hasErrors, setHasErrors] = useState(false);
+  const[isSubmitting, setIsSubmitting] = useState(false);
+  const[submitMessage, setSubmitMessage] = useState('');
+
+  const isValid = () => {
+    return (
+      formData.title.trim() !== '' &&
+      formData.author.trim() !== '' &&
+      formData.genre.trim() !== '' &&
+      formData.pageLength.trim() !== '' &&
+      formData.coverUrl.trim() !== '' 
+    )
+  }
+
+  function handleChange(e) {
+    const { name, value, checked } = e.target;
+    if (name === 'read' || name === 'owned' || name === 'wishlist') {
+      setFormData(prev => ({ 
+        ...prev, 
+        bookStatus: {
+          ...prev.bookStatus,
+        [ name]: checked,
+        },
+      }));
+    } else {
+      setFormData(prev => ({ ...prev, [name]: value}));
+    }
+  }
+  
+  async function handleSubmit(e) {
+    e.preventDefault();
+    if (!isValid()) {
+      setHasErrors(true);
+      return;
+    }
+    setHasErrors(false);
+    setIsSubmitting(true);
+    setSubmitMessage('');
+
+    try {
+      const bookPayload = {
+        title: formData.title,
+        author: formData.author,
+        genre: formData.genre,
+        pageLength: formData.pageLength,
+        coverUrl: formData.coverUrl,
+        bookStatus: {
+          owned: formData.bookStatus.owned,
+          read: formData.bookStatus.read,
+          wishlist: formData.bookStatus.wishlist,
+        }
+      };
+
+    await createBook(bookPayload);
+
+    setSubmitMessage('This book has been added to your library!');
+    setFormData({ 
+      title: '', 
+      author: '', 
+      genre: '', 
+      pageLength: '',
+      coverUrl: '', 
+      bookStatus: {
+        owned: false, 
+        read: false, 
+        wishlist: false
+      }
+    });
+  } catch (err) {
+    setSubmitMessage(err.message || 'Something went wrong, please try again');
+  } 
+  finally {
+    setIsSubmitting(false);
+  }
+  }
+  return (
+
+    <div className = "addBook">
+      <h1 className="addBookHeader">Add a Book to your Library</h1>
+      <p className="addBookInstructions">You can add any book you would like to your personal library. To do so, fill out the form below and click submit! All text fields are required, but the status buttons for "Read", "Owned", and "Wishlist" are not. If you have a not read a book, leave it unchecked!</p>
+    
+      <form className = "addBookForm" onSubmit={handleSubmit}>
+        <div>
+          <label htmlFor="title">Title: </label>
+          <input
+            id="title"
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            style={{borderColor: hasErrors && !formData.title.trim() ? 'red' : undefined}}
+          />
+        </div>
+        <div>
+          <label htmlFor="author">Author: </label>
+          <input
+            id="author"
+            name="author"
+            value={formData.author}
+            onChange={handleChange}
+            style={{borderColor: hasErrors && !formData.author.trim() ? 'red' : undefined}}
+          />
+        </div>
+        <div>
+          <label htmlFor="genre">Genre: </label>
+          <input
+            id="genre"
+            name="genre"
+            value={formData.genre}
+            onChange={handleChange}
+            style={{borderColor: hasErrors && !formData.genre.trim() ? 'red' : undefined}}
+          />
+        </div>
+        <div>
+          <label htmlFor="pageLength">Page Length: </label>
+          <input
+            id="pageLength"
+            name="pageLength"
+            value={formData.pageLength}
+            onChange={handleChange}
+            style={{borderColor: hasErrors && !formData.pageLength.trim() ? 'red' : undefined}}
+          />
+        </div>      
+        <div>
+          <label htmlFor="coverUrl">URL for Book Cover Image: </label>
+          <input
+            id="coverUrl"
+            name="coverUrl"
+            value={formData.coverUrl}
+            onChange={handleChange}
+            style={{borderColor: hasErrors && !formData.coverUrl.trim() ? 'red' : undefined}}
+          />
+        <div>
+          <label> 
+            <input
+            type="checkbox"
+            name="read"
+            value="read"
+            checked={formData.bookStatus.read}
+            onChange={handleChange}
+            /> Read
+          </label>
+        </div> 
+        <div>
+          <label> 
+            <input
+            type="checkbox"
+            name="owned"
+            value="owned"
+            checked={formData.bookStatus.owned}
+            onChange={handleChange}
+            /> Owned
+          </label>
+        </div> 
+        <div>
+          <label> 
+            <input
+            type="checkbox"
+            name="wishlist"
+            value="wishlist"
+            checked={formData.bookStatus.wishlist}
+            onChange={handleChange}
+            /> Put it on my Wishlist
+          </label>
+        </div> 
+        </div>   
+          <button className="addBookButton"
+            type="submit"
+            disabled={isSubmitting || !isValid()}
+          >
+            {isSubmitting ? 'Saving...': 'Add Book'}
+        </button>
+        {submitMessage && <p>{submitMessage}</p>}
+      </form>
+    </div>
+
+  );
+}
+export default AddBook
