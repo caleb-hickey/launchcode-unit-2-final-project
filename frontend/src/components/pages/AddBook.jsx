@@ -12,9 +12,9 @@ function AddBook() {
     pageLength: '',
     coverUrl: '',
     bookStatus: {
-      owned: '',
-      read: '',
-      wishlist: '',
+      owned: false,
+      read: false,
+      wishlist: false,
       },
     
   })
@@ -42,8 +42,18 @@ function AddBook() {
   }
 
   function handleChange(e) {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }))
+    const { name, value, checked } = e.target;
+    if (name === 'read' || name === 'owned' || name === 'wishlist') {
+      setFormData(prev => ({ 
+        ...prev, 
+        bookStatus: {
+          ...prev.bookStatus,
+        [ name]: checked,
+        },
+      }));
+    } else {
+      setFormData(prev => ({ ...prev, [name]: value}));
+    }
   }
   
   async function handleSubmit(e) {
@@ -64,9 +74,9 @@ function AddBook() {
         pageLength: formData.pageLength,
         coverUrl: formData.coverUrl,
         bookStatus: {
-          owned: formData.owned,
-          read: formData.read,
-          wishlist: formData.wishlist,
+          owned: formData.bookStatus.owned,
+          read: formData.bookStatus.read,
+          wishlist: formData.bookStatus.wishlist,
         }
       };
 
@@ -77,7 +87,7 @@ function AddBook() {
       title: '', 
       author: '', 
       genre: '', 
-      pageLength: Number(formData.pageLength),
+      pageLength: '',
       coverUrl: '', 
       bookStatus: {
         owned: false, 
@@ -106,7 +116,7 @@ function AddBook() {
             name="title"
             value={formData.title}
             onChange={handleChange}
-            style={{borderColor: errorMessages.title ? 'red' : undefined}}
+            style={{borderColor: hasErrors && !formData.title.trim() ? 'red' : undefined}}
           />
         </div>
         <div>
@@ -116,7 +126,7 @@ function AddBook() {
             name="author"
             value={formData.author}
             onChange={handleChange}
-            style={{borderColor: errorMessages.author ? 'red' : undefined}}
+            style={{borderColor: hasErrors && !formData.author.trim() ? 'red' : undefined}}
           />
         </div>
         <div>
@@ -126,7 +136,7 @@ function AddBook() {
             name="genre"
             value={formData.genre}
             onChange={handleChange}
-            style={{borderColor: errorMessages.genre ? 'red' : undefined}}
+            style={{borderColor: hasErrors && !formData.genre.trim() ? 'red' : undefined}}
           />
         </div>
         <div>
@@ -136,7 +146,7 @@ function AddBook() {
             name="pageLength"
             value={formData.pageLength}
             onChange={handleChange}
-            style={{borderColor: errorMessages.pageLength ? 'red' : undefined}}
+            style={{borderColor: hasErrors && !formData.pageLength.trim() ? 'red' : undefined}}
           />
         </div>      
         <div>
@@ -146,15 +156,15 @@ function AddBook() {
             name="coverUrl"
             value={formData.coverUrl}
             onChange={handleChange}
-            style={{borderColor: errorMessages.coverUrl ? 'red' : undefined}}
+            style={{borderColor: hasErrors && !formData.coverUrl.trim() ? 'red' : undefined}}
           />
         <div>
           <label> 
             <input
-            type="radio"
+            type="checkbox"
             name="read"
             value="read"
-            checked={formData.read === 'read'}
+            checked={formData.bookStatus.read}
             onChange={handleChange}
             /> Read
           </label>
@@ -162,10 +172,10 @@ function AddBook() {
         <div>
           <label> 
             <input
-            type="radio"
+            type="checkbox"
             name="owned"
             value="owned"
-            checked={formData.owned === 'owned'}
+            checked={formData.bookStatus.owned}
             onChange={handleChange}
             /> Owned
           </label>
@@ -173,15 +183,22 @@ function AddBook() {
         <div>
           <label> 
             <input
-            type="radio"
-            name="read"
-            value="read"
-            checked={formData.read === 'read'}
+            type="checkbox"
+            name="wishlist"
+            value="wishlist"
+            checked={formData.bookStatus.wishlist}
             onChange={handleChange}
             /> Put it on my Wishlist
           </label>
         </div> 
         </div>   
+          <button className="addBookButton"
+            type="submit"
+            disabled={isSubmitting || !isValid()}
+          >
+            {isSubmitting ? 'Saving...': 'Add Book'}
+        </button>
+        {submitMessage && <p>{submitMessage}</p>}
       </form>
     </div>
 
