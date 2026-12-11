@@ -29,7 +29,7 @@ function AddBook() {
 
   const[hasErrors, setHasErrors] = useState(false);
   const[isSubmitting, setIsSubmitting] = useState(false);
-  const[submitMessage, setSubmitMessate] = useState('');
+  const[submitMessage, setSubmitMessage] = useState('');
 
   const isValid = () => {
     return (
@@ -40,8 +40,57 @@ function AddBook() {
       formData.coverUrl.trim() !== '' 
     )
   }
-  
 
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }))
+  }
+  
+  async function handleSubmit(e) {
+    e.preventDefault();
+    if (!isValid()) {
+      setHasErrors(true);
+      return;
+    }
+    setHasErrors(false);
+    setIsSubmitting(true);
+    setSubmitMessage('');
+
+    try {
+      const bookPayload = {
+        title: formData.title,
+        author: formData.author,
+        genre: formData.genre,
+        pageLength: formData.pageLength,
+        coverUrl: formData.coverUrl,
+        bookStatus: {
+          owned: formData.owned,
+          read: formData.read,
+          wishlist: formData.wishlist,
+        }
+      }
+
+    await createBook(bookPayload);
+
+    setSubmitMessage('This book has been added to your library!');
+    setFormData({ 
+      title: '', 
+      author: '', 
+      genre: '', 
+      pageLength: Number(formData.pageLength),
+      coverUrl: '', 
+      bookStatus: {
+        owned: false, 
+        read: false, 
+        wishlist: false
+      }
+    });
+  } catch (err) {
+    setSubmitMessage(err.message || 'Something went wrong, please try again');
+  } 
+  finally {
+    setIsSubmitting(false);
+  }
 
   return (
     <div className = "addBook">
