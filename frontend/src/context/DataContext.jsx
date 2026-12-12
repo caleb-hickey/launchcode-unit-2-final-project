@@ -109,7 +109,7 @@ export const DataContextProvider = ({ children }) => {
             } else {
                     const book = await response.json();
 
-                        newBook = Book(
+                        newBook = new Book(
                             book.id,
                             book.title,
                             book.author,
@@ -127,8 +127,13 @@ export const DataContextProvider = ({ children }) => {
         }
         finally {
             if (newBook) {
-                setAllBooks(prev => [...prev, newBook]);
-            }
+                setAllBooks(prev => {
+                    const updated = [...prev, newBook];
+                    return updated.sort((a, b) => 
+                    a.title.localeCompare(b.title, undefined, {sensitivity: 'base'})
+                );
+            });
+        }
             setIsLoading(false)
         }
     };
