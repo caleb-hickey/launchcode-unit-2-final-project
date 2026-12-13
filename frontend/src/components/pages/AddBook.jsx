@@ -46,9 +46,12 @@ function AddBook() {
     if (name === 'read' || name === 'owned' || name === 'wishlist') {
       setFormData(prev => ({
         ...prev,
+
         bookStatus: {
           ...prev.bookStatus,
           [name]: checked,
+          owned: name === 'owned' ? checked: (name === 'wishlist' && checked ? false : prev.bookStatus.owned),
+          wishlist: name === 'wishlist' ? checked : (name === 'owned' && checked ? false : prev.bookStatus.wishlist),
         },
       }));
     } else {
