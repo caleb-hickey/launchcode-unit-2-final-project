@@ -32,11 +32,14 @@ function AddBook() {
   const [submitMessage, setSubmitMessage] = useState('');
 
   const isValid = () => {
+    const pageLengthNum = Number(formData.pageLength);
     return (
       formData.title.trim() !== '' &&
       formData.author.trim() !== '' &&
       formData.genre.trim() !== '' &&
       formData.pageLength.trim() !== '' &&
+      !isNaN(pageLengthNum) &&
+      pageLengthNum >0 &&
       formData.coverUrl.trim() !== ''
     )
   }
@@ -143,7 +146,7 @@ function AddBook() {
               />
             </div>
             <div className="formField">
-              <label htmlFor="pageLength">Page Length<br></br></label>
+              <label htmlFor="pageLength">Page Length (required, must be a number)<br></br></label>
               <input
                 id="pageLength"
                 name="pageLength"
