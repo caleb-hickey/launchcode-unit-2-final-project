@@ -172,7 +172,7 @@ function AddBook() {
                   value="read"
                   checked={formData.bookStatus.read}
                   onChange={handleChange}
-                /> I have read the book
+                /> I have read this book
               </label>
             </div>
             <div>
