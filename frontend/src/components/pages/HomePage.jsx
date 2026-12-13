@@ -16,7 +16,7 @@ function HomePage() {
             <h3>Your book collection manager, digitized</h3>
             </div>
             <div className="pageTracker">
-                <h2>I have finished reading {booksRead.length} books for a total of {pagesRead} pages!</h2>
+                <h2>So far I have finished reading {booksRead.length} books for a total of {pagesRead.toLocaleString()} pages!</h2>
             </div>
         </div>
     );
