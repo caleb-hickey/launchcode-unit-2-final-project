@@ -48,7 +48,8 @@ function AddBook() {
       formData.pageLength.trim() !== '' &&
       !isNaN(pageLengthNum) &&
       pageLengthNum >0 &&
-      formData.coverUrl.trim() !== ''
+      formData.coverUrl.trim() !== '' &&
+      isValidUrl
     )
   }
 
@@ -124,7 +125,7 @@ function AddBook() {
         <form onSubmit={handleSubmit}>
           <div className="addBookFormFields">
             <div className="formField">
-              <label htmlFor="title">Title (required)<br></br></label>
+              <label htmlFor="title">Title<br></br></label>
               <input
                 id="title"
                 name="title"
@@ -134,7 +135,7 @@ function AddBook() {
               />
             </div>
             <div className="formField">
-              <label htmlFor="author">Author (required)<br></br></label>
+              <label htmlFor="author">Author<br></br></label>
               <input
                 id="author"
                 name="author"
@@ -144,7 +145,7 @@ function AddBook() {
               />
             </div>
             <div className="formField">
-              <label htmlFor="genre">Genre (required)<br></br></label>
+              <label htmlFor="genre">Genre<br></br></label>
               <input
                 id="genre"
                 name="genre"
@@ -154,30 +155,39 @@ function AddBook() {
               />
             </div>
             <div className="formField">
-              <label htmlFor="pageLength">Page Length (required, must be a number)<br></br></label>
+              <label htmlFor="pageLength">Page Length<br></br></label>
               <input
                 id="pageLength"
                 name="pageLength"
                 value={formData.pageLength}
                 onChange={handleChange}
-                style={{ borderColor: hasErrors && !formData.pageLength.trim() ? 'red' : undefined }}
+                style={{ borderColor: hasErrors && (formData.pageLength.trim() === '' || isNaN(Number(formData.pageLength)) || Number(formData.pageLength) <= 0) ? 'red' : undefined}}
               />
-              {hasErrors && !formData.pageLength.trim() && (
+              {hasErrors && (formData.pageLength.trim() && (
                 <p style={{ color: 'red' }}>{errorMessages.pageLengthRequired}</p>
-                  )}
+                  ))}
             </div>
             <div className="formField">
-              <label htmlFor="coverUrl">URL for Book Cover Image (required, must be a valid URL)<br></br></label>
+              <label htmlFor="coverUrl">URL for Book Cover Image<br></br></label>
               <input
                 id="coverUrl"
                 name="coverUrl"
                 value={formData.coverUrl}
                 onChange={handleChange}
-                style={{ borderColor: hasErrors && !formData.coverUrl.trim() ? 'red' : undefined }}
+                style={{
+                  borderColor: hasErrors && (formData.coverUrl.trim() === '' || (() => {
+                    try {
+                      new URL(formData.coverUrl);
+                      return false;
+                    } catch {
+                      return true;
+                    }
+                  })()) ? 'red' : undefined
+                }}
               />
-                {hasErrors && !formData.coverUrl.trim() && (
+              {hasErrors && (formData.coverUrl.trim() && (
                 <p style={{ color: 'red' }}>{errorMessages.coverUrlRequired}</p>
-                  )}
+              ))}
             </div>
           </div>
           <div className="inputFormCheckboxes">
@@ -217,7 +227,7 @@ function AddBook() {
           </div>
           <button className="addBookButton"
             type="submit"
-            disabled={isSubmitting || !isValid()}
+            disabled={isSubmitting}
           >
             {isSubmitting ? 'Saving...' : 'Add Book'}
           </button>
