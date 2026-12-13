@@ -6,7 +6,7 @@ export const DataContext = createContext();
 export const DataContextProvider = ({ children }) => {
     const [isLoading, setIsLoading] = useState(true);
 
-    // error handling modal
+    // error handling
     const [showError, setShowError] = useState(false);
     const [errorMessage, setErrorMessage] = useState("")
 
