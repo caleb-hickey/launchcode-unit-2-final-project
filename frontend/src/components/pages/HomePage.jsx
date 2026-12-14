@@ -5,7 +5,9 @@ import { DataContext } from '../../context/DataContext.jsx'
 function HomePage() {
 
     const { allBooks } = useContext(DataContext);
+    // const to go grab all books that are read: true from the collection
     const booksRead = (allBooks || []).filter(book => book.bookStatus.read === true);
+    // const to calculate the total number of pages for books that are marked read: true
     const pagesRead = booksRead.reduce((sum, book) => sum + (Number(book.pageLength) || 0), 0);
 
     return(

@@ -18,7 +18,7 @@ function AddBook() {
     },
 
   })
-
+// error message strings for validation
   const errorMessages = {
     titleRequired: 'A title is required.',
     authorRequired: `An author's name is required.`,
@@ -30,7 +30,7 @@ function AddBook() {
   const [hasErrors, setHasErrors] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState('');
-
+// validationchecker
   const isValid = () => {
     const pageLengthNum = Number(formData.pageLength);
 
@@ -52,7 +52,7 @@ function AddBook() {
       isValidUrl
     )
   }
-
+// handler to make changes and validate that both owned and wishlist cannot be checked at the same time
   function handleChange(e) {
     const { name, value, checked } = e.target;
     if (name === 'read' || name === 'owned' || name === 'wishlist') {
@@ -70,7 +70,7 @@ function AddBook() {
       setFormData(prev => ({ ...prev, [name]: value }));
     }
   }
-
+// submission handler
   async function handleSubmit(e) {
     e.preventDefault();
     if (!isValid()) {
@@ -117,6 +117,7 @@ function AddBook() {
       setIsSubmitting(false);
     }
   }
+  // the form itself
   return (
     <div className="addBook">
       <h1 className="addBookHeader">Add a Book to your Library</h1>
