@@ -124,6 +124,7 @@ export const DataContextProvider = ({ children }) => {
             } catch (error) {
                 setErrorMessage(error.message);
                 setShowError(true);
+                throw error;
         }
         finally {
             if (newBook) {

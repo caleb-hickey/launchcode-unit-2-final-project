@@ -24,7 +24,7 @@ function AddBook() {
     authorRequired: `An author's name is required.`,
     genreRequired: 'A genre is required.',
     pageLengthRequired: 'A number for page length is required.',
-    coverUrlRequired: 'A URL for the cover is required.',
+    coverUrlRequired: 'A valid URL for the cover is required.',
   }
 
   const [hasErrors, setHasErrors] = useState(false);
@@ -32,12 +32,24 @@ function AddBook() {
   const [submitMessage, setSubmitMessage] = useState('');
 
   const isValid = () => {
+    const pageLengthNum = Number(formData.pageLength);
+
+    let isValidUrl = false; 
+    try{
+      new URL(formData.coverUrl);
+      isValidUrl = true;
+    } catch {
+      isValidUrl = false;
+    }
     return (
       formData.title.trim() !== '' &&
       formData.author.trim() !== '' &&
       formData.genre.trim() !== '' &&
       formData.pageLength.trim() !== '' &&
-      formData.coverUrl.trim() !== ''
+      !isNaN(pageLengthNum) &&
+      pageLengthNum >0 &&
+      formData.coverUrl.trim() !== '' &&
+      isValidUrl
     )
   }
 
@@ -149,8 +161,11 @@ function AddBook() {
                 name="pageLength"
                 value={formData.pageLength}
                 onChange={handleChange}
-                style={{ borderColor: hasErrors && !formData.pageLength.trim() ? 'red' : undefined }}
+                style={{ borderColor: hasErrors && (formData.pageLength.trim() === '' || isNaN(Number(formData.pageLength)) || Number(formData.pageLength) <= 0) ? 'red' : undefined}}
               />
+              {hasErrors && (formData.pageLength.trim() && (
+                <p style={{ color: 'red' }}>{errorMessages.pageLengthRequired}</p>
+                  ))}
             </div>
             <div className="formField">
               <label htmlFor="coverUrl">URL for Book Cover Image<br></br></label>
@@ -159,8 +174,20 @@ function AddBook() {
                 name="coverUrl"
                 value={formData.coverUrl}
                 onChange={handleChange}
-                style={{ borderColor: hasErrors && !formData.coverUrl.trim() ? 'red' : undefined }}
+                style={{
+                  borderColor: hasErrors && (formData.coverUrl.trim() === '' || (() => {
+                    try {
+                      new URL(formData.coverUrl);
+                      return false;
+                    } catch {
+                      return true;
+                    }
+                  })()) ? 'red' : undefined
+                }}
               />
+              {hasErrors && (formData.coverUrl.trim() && (
+                <p style={{ color: 'red' }}>{errorMessages.coverUrlRequired}</p>
+              ))}
             </div>
           </div>
           <div className="inputFormCheckboxes">
@@ -172,7 +199,7 @@ function AddBook() {
                   value="read"
                   checked={formData.bookStatus.read}
                   onChange={handleChange}
-                /> I have read the book
+                /> I have read this book
               </label>
             </div>
             <div>
@@ -200,7 +227,7 @@ function AddBook() {
           </div>
           <button className="addBookButton"
             type="submit"
-            disabled={isSubmitting || !isValid()}
+            disabled={isSubmitting}
           >
             {isSubmitting ? 'Saving...' : 'Add Book'}
           </button>
