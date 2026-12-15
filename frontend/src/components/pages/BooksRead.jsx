@@ -1,4 +1,4 @@
-import BookCard from '../../assets/BookCard.jsx'
+import BookList from '../BookList.jsx';
 
 
 function BooksRead ({ books, toggleOwned, toggleRead, toggleWishList, deleteThisBook }) {
@@ -6,26 +6,13 @@ function BooksRead ({ books, toggleOwned, toggleRead, toggleWishList, deleteThis
     return (
         <div>
             <h1 className="libraryCardHeader">Books I Have Read</h1>
-            <section className="bookCardContainer">
-            {booksReadTrue.map((book) => (
-                <BookCard 
-                    key={book.id}
-                    coverUrl={book.coverUrl}
-                    title={book.title}
-                    author={book.author}
-                    genre={book.genre}
-                    pageLength={book.pageLength}
-                    id={book.id}
-                    read={book.bookStatus.read}
-                    owned={book.bookStatus.owned}
-                    wishlist={book.bookStatus.wishlist}
-                    toggleOwned={toggleOwned}
-                    toggleRead={toggleRead}
-                    toggleWishList={toggleWishList}
-                    deleteThisBook={deleteThisBook}
-                />
-            ))}
-            </section>
+            <BookList
+                books={booksReadTrue}
+                toggleOwned={toggleOwned}
+                toggleRead={toggleRead}
+                toggleWishList={toggleWishList}
+                deleteThisBook={deleteThisBook}
+            />
         </div>
     );
 }
