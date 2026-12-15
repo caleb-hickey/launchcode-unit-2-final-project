@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import StatusButton from '../components/StatusButton.jsx'
 
 // This card is the mvp of this project. It contains all the information for each book, only displays on the pages where it should be rendered based on bool values, and has buttons to change those statuses
 
@@ -16,18 +17,24 @@ function BookCard ({ title, author, coverUrl, genre, pageLength, owned, read, wi
                         <p className= "BookDetailsPageLength"><b>Page Count:</b> {pageLength} pages</p>
                         {/* These toggle buttons are used to switch the bool values for the owned, read, and wishlist statuses */}
                             <section className="bookToggleButtons">
-                                <button 
-                                    id="ownButton" 
-                                    onClick={() => toggleOwned(id, "owned")}
-                                    >{owned ? "I don't own this" : "I own this"}</button>
-                                <button 
-                                    id="readButton"
-                                    onClick={() => toggleRead(id, "read")}
-                                    >{read ? "I haven't read this" : "I have read this"}</button>
-                                <button 
-                                    id="wishlistButton"
-                                    onClick={() => toggleWishList(id, "wishlist")}
-                                    >{wishlist ? "Take off my Wish List" : "On my Wish List"}</button>
+                                <StatusButton 
+                                    isOn={owned}
+                                    onLabel="I don't own this"
+                                    offLabel="I own this"
+                                    onClick={() => toggleOwned(id)}
+                                />
+                                <StatusButton 
+                                    isOn={read}
+                                    onLabel="I haven't read this"
+                                    offLabel="I have read this"
+                                    onClick={() => toggleRead(id)}
+                                />
+                                 <StatusButton 
+                                    isOn={wishlist}
+                                    onLabel="Take off my wishlist"
+                                    offLabel="Add to my wishlist"
+                                    onClick={() => toggleWishList(id)}
+                                />
                             </section>
                     </div>
                 )}
